@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout Form</title>
+</head>
+<body>
+  <h1>Checkout</h1>
+
+  <form>
+    <fieldset>
+      <legend>Billing Details</legend>
+      Name: <input type="text" name="name"><br><br>
+      Address: <input type="text" name="address"><br><br>
+      Email: <input type="email" name="email">
+    </fieldset>
+
+    <fieldset>
+      <legend>Payment</legend>
+      Card Number: <input type="text" maxlength="16"><br><br>
+      Expiry Date: <input type="month"><br><br>
+      CVV: <input type="password" maxlength="3">
+    </fieldset>
+
+    <input type="submit" value="Place Order">
+  </form>
+</body>
+</html>

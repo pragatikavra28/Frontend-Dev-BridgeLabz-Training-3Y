@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Course Registration Form</title>
+</head>
+<body>
+  <h1>Course Registration</h1>
+
+  <form>
+    <fieldset>
+      <legend>Personal Information</legend>
+      Name: <input type="text" name="name"><br><br>
+      Email: <input type="email" name="email">
+    </fieldset>
+
+    <fieldset>
+      <legend>Course Selection</legend>
+      <label for="course">Select Course:</label>
+      <select id="course" name="course">
+        <option>Web Development</option>
+        <option>Data Science</option>
+        <option>Machine Learning</option>
+      </select>
+    </fieldset>
+
+    <h3>Available Schedules</h3>
+    <table border="1" cellpadding="5">
+      <tr>
+        <th>Day</th>
+        <th>Time</th>
+        <th>Instructor</th>
+      </tr>
+      <tr>
+        <td>Monday</td>
+        <td>10:00 AM</td>
+        <td>Mr. Sharma</td>
+      </tr>
+      <tr>
+        <td>Friday</td>
+        <td>2:00 PM</td>
+        <td>Ms. Gupta</td>
+      </tr>
+    </table>
+  </form>
+</body>
+</html>
+
