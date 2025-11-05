@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Telco Churn Predictor — Simple Dashboard</title>
+
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --muted:#6b7280; --accent:#0f766e;
+      --success:#0f9d58; --danger:#e02424; --glass: rgba(15,118,110,0.06);
+    }
+    *{box-sizing:border-box; font-family: Inter, system-ui, Arial, sans-serif}
+    body{
+      margin:0; background:linear-gradient(180deg,#eef2f7, #f6f8fb);
+      min-height:100vh; display:flex; align-items:center; justify-content:center;
+      padding:32px;
+    }
+    .card{
+      width:100%; max-width:920px; background:var(--card); border-radius:12px;
+      box-shadow: 0 8px 28px rgba(15,23,42,0.08); padding:24px; display:grid;
+      grid-template-columns: 1fr 360px; gap:20px;
+    }
+    header{grid-column:1/-1; display:flex; align-items:center; justify-content:space-between;}
+    h1{margin:0; font-size:20px; color:#0f172a}
+    p.lead{margin:4px 0 0; color:var(--muted); font-size:13px}
+
+    form{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; align-items:end;}
+    label{display:flex; flex-direction:column; font-size:13px; color:#111827;}
+    input[type="text"], input[type="number"], select{
+      margin-top:6px; padding:10px 12px; border-radius:8px; border:1px solid #e6e9ef;
+      background:transparent; outline:none; font-size:14px;
+    }
+    .full{grid-column:1/-1}
+    .actions{display:flex; gap:8px; align-items:center}
+    button{
+      background:var(--accent); color:white; border:0; padding:10px 14px; border-radius:10px;
+      cursor:pointer; font-weight:600; box-shadow:0 6px 16px rgba(15,118,110,0.12);
+    }
+    button:disabled{opacity:.6; cursor:default; transform:none; box-shadow:none}
+    .small-btn{background:#111827; padding:8px 10px; font-weight:600}
+
+    /* right column / result panel */
+    .panel{
+      background:linear-gradient(180deg, #ffffff, #fbfeff); border-radius:10px; padding:16px;
+      border:1px solid #eef2f7; height:100%;
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .panel h3{margin:0; font-size:16px}
+    .result{
+      margin-top:8px; padding:18px; border-radius:10px; display:flex; gap:12px; align-items:center;
+      justify-content:center; font-weight:700; font-size:15px;
+    }
+    .green{background:rgba(15,157,88,0.08); color:var(--success); border:1px solid rgba(15,157,88,0.12)}
+    .red{background:rgba(224,36,36,0.06); color:var(--danger); border:1px solid rgba(224,36,36,0.12)}
+
+    .meta{color:var(--muted); font-size:13px}
+    .hint{font-size:12px; color:var(--muted); margin-top:8px}
+
+    footer{grid-column:1/-1; text-align:center; color:var(--muted); font-size:12px; margin-top:8px}
+    @media (max-width:900px){
+      .card{grid-template-columns:1fr; padding:16px}
+      form{grid-template-columns: repeat(1,1fr)}
+      .panel{order: -1}
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card" role="main">
+    <header>
+      <div>
+        <h1>Telco Churn Predictor</h1>
+        <p class="lead">Enter customer details and click <strong>Predict</strong>. Uses your backend /predict API.</p>
+      </div>
+
+      <div style="text-align:right">
+        <small class="meta">Model: <strong id="modelName">Logistic Regression</strong></small>
+        <div style="height:6px"></div>
+        <button class="small-btn" id="toggleModel">Switch to Decision Tree</button>
+      </div>
+    </header>
+
+    <!-- form -->
+    <form id="predictForm" autocomplete="off" novalidate>
+      <!-- left column of inputs -->
+      <label>
+        Gender
+        <select name="gender">
+          <option>Female</option><option>Male</option>
+        </select>
+      </label>
+
+      <label>
+        SeniorCitizen
+        <select name="SeniorCitizen">
+          <option>No</option><option>Yes</option>
+        </select>
+      </label>
+
+      <label>
+        Partner
+        <select name="Partner">
+          <option>No</option><option>Yes</option>
+        </select>
+      </label>
+
+      <label>
+        Dependents
+        <select name="Dependents">
+          <option>No</option><option>Yes</option>
+        </select>
+      </label>
+
+      <label>
+        Tenure (months)
+        <input name="tenure" type="number" min="0" value="12" />
+      </label>
+
+      <label>
+        PhoneService
+        <select name="PhoneService">
+          <option>No</option><option>Yes</option>
+        </select>
+      </label>
+
+      <label>
+        MultipleLines
+        <select name="MultipleLines">
+          <option>No phone service</option><option>No</option><option>Yes</option>
+        </select>
+      </label>
+
+      <label>
+        InternetService
+        <select name="InternetService">
+          <option>DSL</option><option>Fiber optic</option><option>No</option>
+        </select>
+      </label>
+
+      <label>
+        OnlineSecurity
+        <select name="OnlineSecurity">
+          <option>No</option><option>Yes</option><option>No internet service</option>
+        </select>
+      </label>
+
+      <label>
+        OnlineBackup
+        <select name="OnlineBackup">
+          <option>No</option><option>Yes</option><option>No internet service</option>
+        </select>
+      </label>
+
+      <label>
+        DeviceProtection
+        <select name="DeviceProtection">
+          <option>No</option><option>Yes</option><option>No internet service</option>
+        </select>
+      </label>
+
+      <label>
+        TechSupport
+        <select name="TechSupport">
+          <option>No</option><option>Yes</option><option>No internet service</option>
+        </select>
+      </label>
+
+      <label>
+        StreamingTV
+        <select name="StreamingTV">
+          <option>No</option><option>Yes</option><option>No internet service</option>
+        </select>
+      </label>
+
+      <label>
+        StreamingMovies
+        <select name="StreamingMovies">
+          <option>No</option><option>Yes</option><option>No internet service</option>
+        </select>
+      </label>
+
+      <label>
+        Contract
+        <select name="Contract">
+          <option>Month-to-month</option><option>One year</option><option>Two year</option>
+        </select>
+      </label>
+
+      <label>
+        PaperlessBilling
+        <select name="PaperlessBilling">
+          <option>Yes</option><option>No</option>
+        </select>
+      </label>
+
+      <label>
+        PaymentMethod
+        <select name="PaymentMethod">
+          <option>Electronic check</option>
+          <option>Mailed check</option>
+          <option>Bank transfer (automatic)</option>
+          <option>Credit card (automatic)</option>
+        </select>
+      </label>
+
+      <label>
+        MonthlyCharges
+        <input name="MonthlyCharges" type="number" min="0" step="0.01" value="70.00" />
+      </label>
+
+      <label class="full">
+        TotalCharges
+        <input name="TotalCharges" type="number" min="0" step="0.01" value="850.00" />
+      </label>
+
+      <div class="full actions">
+        <button id="submitBtn" type="submit">Predict</button>
+        <button id="resetBtn" type="button" style="background:#f3f4f6;color:#111827">Reset</button>
+        <div style="flex:1"></div>
+        <div class="hint">Make sure your backend is running at <code>http://localhost:5000/predict</code></div>
+      </div>
+    </form>
+
+    <!-- right panel -->
+    <aside class="panel" aria-live="polite">
+      <h3>Prediction</h3>
+      <div id="resultArea">
+        <div class="meta">No prediction yet — fill the form and click <strong>Predict</strong>.</div>
+      </div>
+
+      <div>
+        <div class="meta">Probability (model's confidence):</div>
+        <div id="prob" style="font-weight:700; margin-top:6px">—</div>
+      </div>
+
+      <div style="margin-top:auto">
+        <div class="meta">Notes:</div>
+        <ul style="margin:8px 0 0 18px; color:var(--muted); font-size:13px">
+          <li>Backend must expose <code>/predict</code> POST and accept JSON fields.</li>
+          <li>Numeric fields: <code>tenure, MonthlyCharges, TotalCharges</code>.</li>
+          <li>Switch model with the <strong>Switch</strong> button.</li>
+        </ul>
+      </div>
+    </aside>
+
+    <footer>Made with ❤ — Plain HTML/CSS/JS frontend for your churn project</footer>
+  </main>
+
+<script>
+  // ---------------------
+  // Frontend JS (fetch + UI)
+  // ---------------------
+  const form = document.getElementById('predictForm');
+  const resultArea = document.getElementById('resultArea');
+  const probElem = document.getElementById('prob');
+  const submitBtn = document.getElementById('submitBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const toggleModel = document.getElementById('toggleModel');
+  const modelNameElem = document.getElementById('modelName');
+
+  // current model: 'logistic' or 'tree'
+  let currentModel = 'logistic';
+
+  toggleModel.addEventListener('click', () => {
+    currentModel = currentModel === 'logistic' ? 'tree' : 'logistic';
+    modelNameElem.textContent = currentModel === 'logistic' ? 'Logistic Regression' : 'Decision Tree';
+    toggleModel.textContent = currentModel === 'logistic' ? 'Switch to Decision Tree' : 'Switch to Logistic';
+  });
+
+  resetBtn.addEventListener('click', () => {
+    form.reset();
+    resultArea.innerHTML = '<div class="meta">No prediction yet — fill the form and click <strong>Predict</strong>.</div>';
+    probElem.textContent = '—';
+  });
+
+  function getFormDataAsObject(formEl){
+    const fd = new FormData(formEl);
+    const obj = {};
+    for (const [k,v] of fd.entries()){
+      // keep numeric fields numeric
+      if (k === 'tenure' || k === 'MonthlyCharges' || k === 'TotalCharges'){
+        obj[k] = v === '' ? null : Number(v);
+      } else {
+        obj[k] = v;
+      }
+    }
+    // attach model selection
+    obj.model = currentModel === 'logistic' ? 'logistic' : 'tree';
+    return obj;
+  }
+
+  async function predict(payload){
+    const url = 'http://localhost:5000/predict';
+    // show loading state
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Predicting...';
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Predict';
+      return data;
+    } catch (err) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Predict';
+      throw err;
+    }
+  }
+
+  function renderResult(data){
+    if (!data){
+      resultArea.innerHTML = '<div class="meta">No response</div>';
+      probElem.textContent = '—';
+      return;
+    }
+    if (data.error){
+      resultArea.innerHTML = <div class="result red">Error: ${escapeHtml(data.error)}</div>;
+      probElem.textContent = '—';
+      return;
+    }
+    // expected {prediction: 'Churn'|'NoChurn', probability: 0.xx}
+    const pred = data.prediction;
+    const p = Number(data.probability || 0);
+    // show probability as percentage
+    const pct = Math.round(p*100);
+    // show as churn => red, no churn => green
+    if (pred === 'Churn'){
+      resultArea.innerHTML = <div class="result red">🔴 Customer likely to churn</div>;
+      probElem.textContent = ${pct}% (model's probability of churn);
+    } else {
+      resultArea.innerHTML = <div class="result green">🟢 Customer will stay</div>;
+      probElem.textContent = ${Math.round((1-p)*100)}% (model's probability customer stays);
+    }
+  }
+
+  // small helper to avoid XSS when inserting error messages
+  function escapeHtml(unsafe) {
+    return unsafe
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#039;');
+  }
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    // gather payload
+    const payload = getFormDataAsObject(form);
+    // Basic client-side validation: tenure >= 0, MonthlyCharges >= 0
+    if (payload.tenure == null || Number.isNaN(payload.tenure) || payload.tenure < 0){
+      alert('Please enter a valid Tenure (>= 0).');
+      return;
+    }
+    if (payload.MonthlyCharges == null || Number.isNaN(payload.MonthlyCharges) || payload.MonthlyCharges < 0){
+      alert('Please enter a valid MonthlyCharges (>= 0).');
+      return;
+    }
+    try {
+      const data = await predict(payload);
+      renderResult(data);
+    } catch (err) {
+      renderResult({error: err.message || 'Network error'});
+    }
+  });
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

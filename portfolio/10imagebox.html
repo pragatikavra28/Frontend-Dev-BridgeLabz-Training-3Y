@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>thng10 Image Boxes</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background-color: #f8f8f8;
+    }
+
+    .image-box {
+      width: 220px;
+      height: 220px;
+      border: 2px solid #000;
+      margin: 10px;
+      overflow: hidden;
+      border-radius: 10px;
+      background-color: #fff;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .image-box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Tablet view */
+    @media (max-width: 1024px) {
+      .image-box {
+        width: 180px;
+        height: 180px;
+      }
+    }
+
+    /* Mobile view */
+    @media (max-width: 768px) {
+      .image-box {
+        width: 45%;
+        height: 180px;
+      }
+    }
+
+    /* Small mobile view */
+    @media (max-width: 480px) {
+      .image-box {
+        width: 90%;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="image-box">
+    <img src="https://wallpaperaccess.com/full/20008.jpg" alt="Image 1">
+  </div>
+  <div class="image-box">
+    <img src="https://media.istockphoto.com/id/814423752/photo/eye-of-model-with-colorful-art-make-up-close-up.jpg?s=612x612&w=0&k=20&c=l15OdMWjgCKycMMShP8UK94ELVlEGvt7GmB_esHWPYE=" alt="Image 2">
+  </div>
+  <div class="image-box">
+    <img src="https://images.pexels.com/photos/674010/pexels-photo-674010.jpeg?cs=srgb&dl=pexels-anjana-c-169994-674010.jpg&fm=jpg" alt="Image 3">
+  </div>
+  <div class="image-box">
+    <img src="https://www.dpsainiflorist.com/wp-content/uploads/2025/04/A556DBD7-612B-4BCF-8086-A84DFCB9A1E7.jpg" alt="Image 4">
+  </div>
+  <div class="image-box">
+    <img src="https://i.scdn.co/image/ab67616d00001e0259ae8cf65d498afdd5585634" alt="Image 5">
+  </div>
+  <div class="image-box">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdb6hyecnH7evwaixfnamrkTr1qf-70yjR9Q&s" alt="Image 6">
+  </div>
+  <div class="image-box">
+    <img src="https://w0.peakpx.com/wallpaper/121/175/HD-wallpaper-highlight-cover-aesthetic-highlightcover-white-cat.jpg" alt="Image 7">
+  </div>
+  <div class="image-box">
+    <img src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?cs=srgb&dl=pexels-chevanon-1108099.jpg&fm=jpg" alt="Image 8">
+  </div>
+  <div class="image-box">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxXTHO80s5RlyTureQopgLHq5p3X5jwDno3Q&s" alt="Image 9">
+  </div>
+  <div class="image-box">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfaQONo068D8uzFtNOQzb10mCamr68qFuvgA&s" alt="Image 10">
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Payroll Form (HTML Only with Profile Images)</title>
+    <link rel="stylesheet" href="project.css">
+</head>
+<body>
+
+    <h1>Employee Payroll Form</h1>
+
+    <form action="#" method="post">
+        
+        <div>
+            <label for="name">Name</label><br>
+            <input type="text" id="name" name="name" placeholder="Enter Full Name" required>
+        </div>
+
+        <br>
+        
+        <div>
+            <label>Profile Image</label><br>
+            
+            <input type="radio" id="profile_img1" name="profile_image" value="profile1.png">
+            <label for="profile_img1">
+                <img src="https://t3.ftcdn.net/jpg/15/34/03/58/360_F_1534035806_6gn57ou4V0dVZY6l30h6nEB5gWQRAP6v.jpg" alt="Profile Image 1" style="width:50px; height:50px; border-radius:50%; vertical-align:middle;">
+            </label>
+            
+            <input type="radio" id="profile_img2" name="profile_image" value="profile2.png">
+            <label for="profile_img2">
+                <img src="https://img.freepik.com/free-vector/smiling-young-man-illustration_1308-174669.jpg" alt="Profile Image 2" style="width:50px; height:50px; border-radius:50%; vertical-align:middle;">
+            </label>
+            
+            <input type="radio" id="profile_img3" name="profile_image" value="profile3.png">
+            <label for="profile_img3">
+                <img src="https://img.freepik.com/premium-vector/boy-with-blue-hoodie-blue-hoodie-with-hoodie-it_1230457-42660.jpg" alt="Profile Image 3" style="width:50px; height:50px; border-radius:50%; vertical-align:middle;">
+            </label>
+            
+            <input type="radio" id="profile_img4" name="profile_image" value="profile4.png">
+            <label for="profile_img4">
+                <img src="https://img.freepik.com/premium-vector/young-man-avatar-character-vector-illustration-design_24877-18514.jpg" alt="Profile Image 4" style="width:50px; height:50px; border-radius:50%; vertical-align:middle;">
+            </label>
+        </div>
+
+        <br>
+
+        <!-- Updated Gender Section (Radio with Choose Option) -->
+        <div>
+            <br>
+
+        <div>
+            <label>Gender</label><br>
+            
+            <input type="radio" id="male" name="gender" value="male" required>
+            <label for="male">Male</label>
+            
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female">Female</label>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Department</label><br>
+            
+            <input type="radio" id="hr" name="department" value="HR" required>
+            <label for="hr">HR</label>
+            
+            <input type="radio" id="sales" name="department" value="Sales">
+            <label for="sales">Sales</label>
+            
+            <input type="radio" id="finance" name="department" value="Finance">
+            <label for="finance">Finance</label>
+            
+            <input type="radio" id="engineer" name="department" value="Engineer">
+            <label for="engineer">Engineer</label>
+            
+            <input type="radio" id="others" name="department" value="Others">
+            <label for="others">Others</label>
+        </div>
+
+        <br>
+
+
+        <div>
+            <label>Start Date</label><br>
+            
+            <select name="start_day" required>
+                <option value="" disabled selected>-- Day --</option>
+                <option value="01">01</option>
+                <option value="02">02</option>
+            </select>
+
+            <select name="start_month" required>
+                <option value="" disabled selected>-- Month --</option>
+                <option value="01">January</option>
+                <option value="02">February</option>
+            </select>
+            
+            <select name="start_year" required>
+                <option value="" disabled selected>-- Year --</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+            </select>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="notes">Notes</label><br>
+            <textarea id="notes" name="notes" rows="4" cols="50" placeholder="Type here.."></textarea>
+        </div>
+
+        <br>
+        
+        <div>
+            <button type="button">Cancel</button>
+            <button type="submit">Submit</button>
+            <button type="reset">Reset</button>
+        </div>
+
+    </form>
+
+</body>
+</html>

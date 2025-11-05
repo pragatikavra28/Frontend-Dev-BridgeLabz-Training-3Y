@@ -1,0 +1,126 @@
+/* General Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f6fa;
+    margin: 0;
+    padding: 20px;
+    align-content: center;
+    
+}
+
+/* Form Container */
+form {
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto; /* Center horizontally */
+}
+
+/* Form Title */
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2f3640;
+}
+
+/* Input and Select Fields */
+input[type="text"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 5px;
+    border: 1px solid #dcdde1;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+    border-color: #00a8ff;
+    outline: none;
+}
+
+/* Labels */
+label {
+    font-weight: bold;
+    color: #2f3640;
+}
+
+/* Radio Buttons with Images */
+input[type="radio"] {
+    display: none;
+}
+
+label img {
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: border 0.3s, transform 0.2s;
+}
+
+input[type="radio"]:checked + label img {
+    border-color: #00a8ff;
+    transform: scale(1.1);
+}
+
+/* Gender and Department Radio Labels */
+input[type="radio"] + label {
+    display: inline-block;
+    margin-right: 15px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+/* Textarea */
+textarea {
+    resize: vertical;
+}
+
+/* Buttons */
+button {
+    padding: 10px 20px;
+    margin: 5px 3px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"] {
+    background-color: #00a8ff;
+    color: #fff;
+}
+
+button[type="submit"]:hover {
+    background-color: #0097e6;
+}
+
+button[type="reset"] {
+    background-color: #e84118;
+    color: #fff;
+}
+
+button[type="reset"]:hover {
+    background-color: #c23616;
+}
+
+button[type="button"] {
+    background-color: #7f8fa6;
+    color: #fff;
+}
+
+button[type="button"]:hover {
+    background-color: #718093;
+}
+
+/* Spacing Between Form Sections */
+div {
+    margin-bottom: 15px;
+}
