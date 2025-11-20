@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Store Dashboard</title>
+<style>
+  /* CSS Reset */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #332f3f;
+    color: #000;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background-color: #4c455c;
+    width: 200px;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .sidebar .store-title {
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 0 20px 20px 20px;
+  }
+
+  .sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sidebar nav button {
+    background-color: #6270ea;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+
+  .sidebar nav button.active {
+    background-color: #3c50bf;
+  }
+
+  .sidebar .bottom {
+    padding: 0 20px;
+  }
+
+  .sidebar .bottom button {
+    background-color: #6270ea;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  /* Main content */
+  .main-content {
+    background-color: #c7dae3;
+    flex-grow: 1;
+    padding: 20px 40px;
+  }
+
+  .main-content h1 {
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .main-content p.intro {
+    margin-bottom: 20px;
+    max-width: 800px;
+  }
+
+  /* Cards container */
+  .cards {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .card {
+    background-color: #dbdede;
+    padding: 20px;
+    border-radius: 10px;
+    flex: 1;
+    box-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+    position: relative; /* important for the hover popup */
+  }
+
+  .card h3 {
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+
+  .card p {
+    font-size: 14px;
+  }
+
+  /* Hidden box that appears on hover */
+  .hover-box {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    padding: 15px;
+    width: 200px;
+    display: none;
+    z-index: 10;
+    margin-top: 10px;
+    transition: opacity 0.3s ease;
+  }
+
+  /* Show only when hovering */
+  .card:hover .hover-box {
+    display: block;
+  }
+
+  .hover-box input {
+    width: 100%;
+    padding: 6px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+
+  .hover-box button {
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    background-color: #6270ea;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  /* Footer */
+  footer {
+    background-color: #2d273a;
+    color: white;
+    padding: 10px 20px;
+    font-size: 12px;
+    text-align: center;
+    width: 100%;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+  }
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="store-title">Store</div>
+      <nav>
+        <button class="active"><span class="icon">🏠</span> Home</button>
+        <button><span class="icon">🛒</span> Products</button>
+        <button><span class="icon">💬</span> Messages</button>
+        <button><span class="icon">📞</span> Contact</button>
+      </nav>
+    </div>
+    <div class="bottom">
+      <button><span class="icon">⚙</span> Settings</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <h1>Welcome to the Store Dashboard</h1>
+    <p class="intro">
+      Lorem ipsum dolor sit amet consectetur adipiscing elit. Vitae, iusto. Lorem ipsum dolor sit amet consectetur adipiscing elit. Tenetur, cupiditate.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Total Orders</h3>
+        <p>1,240 this month</p>
+      </div>
+
+      <!-- Total Revenue Card with hover form -->
+      <div class="card">
+        <h3>Total Revenue</h3>
+        <p>$56,420</p>
+
+        <!-- Hidden form box -->
+        <div class="hover-box">
+          <h4>Update Revenue</h4>
+          <form>
+            <input type="text" placeholder="Product Name" required>
+            <input type="number" placeholder="Product ID" required>
+            <input type="number" placeholder="Price" required>
+            <button type="submit">Save</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>New Customers</h3>
+        <p>329 joined</p>
+      </div>
+
+      <div class="card">
+        <h3>Top Product</h3>
+        <p>Wireless Earbuds</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 My Store Dashboard | All Rights Reserved
+  </footer>
+</body>
+</html>
