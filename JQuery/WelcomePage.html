@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Q1 - Welcome Greeting</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: system-ui, Arial; padding: 20px; }
+    main { max-width:700px; margin:auto; }
+    .welcome { padding:16px; border-radius:8px; background:#f0f8ff; cursor:pointer; }
+    .hidden { display:none; }
+    button { margin:6px 6px 6px 0; }
+  </style>
+</head>
+<body>
+  <header><h1>Welcome Page</h1></header>
+  <main>
+    <section aria-labelledby="greetTitle">
+      <h2 id="greetTitle">Personalized Greeting</h2>
+      <div id="greeting" class="welcome" tabindex="0" role="button" aria-pressed="false">
+        <!-- Dynamic greeting appears here -->
+      </div>
+
+      <div style="margin-top:12px;">
+        <button id="changeGreetingBtn">Change Greeting</button>
+        <button id="toggleWelcomeBtn">Toggle Welcome Message</button>
+        <button id="resetGreetingBtn">Reset Greeting</button>
+      </div>
+
+      <aside id="welcomeMessage" style="margin-top:12px;">
+        <p>This site welcomes new visitors and shows dynamic messages.</p>
+        <ul>
+          <li>Visit frequently</li>
+          <li>Check new courses</li>
+          <li>Contact support</li>
+          <li>Subscribe</li>
+          <li>Profile settings</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <script src="Q1.js"></script>
+</body>
+</html>
